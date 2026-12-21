@@ -3,7 +3,7 @@
 ## Requirements
 
 - Docker or a compatible container runtime
-- Linux AMD64 architecture
+- Linux x86-64 (AMD64), supporting Intel and AMD processors
 - Available HTTP and HTTPS ports
 - Internet access to Docker Hub
 
