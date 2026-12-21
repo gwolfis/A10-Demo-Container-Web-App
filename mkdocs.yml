@@ -1,10 +1,38 @@
 site_name: A10 Demo Container Web App
+site_description: ADC, TLS and hybrid PQC demonstration container
+site_url: https://a10-demo-container-web-app.readthedocs.io/
+
+repo_url: https://github.com/gwolfis/A10-Demo-Container-Web-App
+repo_name: GitHub
+
+theme:
+  name: material
+  palette:
+    primary: blue
+    accent: pink
+  features:
+    - navigation.tabs
+    - navigation.top
+    - navigation.sections
+    - content.code.copy
+    - search.highlight
 
 nav:
   - Home: index.md
+  - Installation: installation.md
+  - Diagnostics: diagnostics.md
+  - Post-Quantum Cryptography: pqc.md
+  - Use Cases: use-cases.md
+  - Security: security.md
+  - Release Notes: release-notes.md
 
 markdown_extensions:
   - attr_list
+  - admonition
+  - tables
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight
 
 extra_css:
   - styles.css

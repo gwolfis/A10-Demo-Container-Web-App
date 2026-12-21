@@ -1,136 +1,75 @@
 # A10 Demo Container Web App
-A lightweight A10 Networks demo container running Apache 2 + PHP 8.2.
-Shows live request & header info on an A10 branded diagnostics page, perfect for validating ADC behavior, VIPs, X-Forwarded-For, host headers, and now HTTPS/TLS details.
 
---------
-Features
---------
-✅ Apache 2 + PHP 8.2 runtime
+**Current release: v1.0.6**
 
-✅ Displays web-server & client details
+A lightweight, A10 Networks branded diagnostic web application
+designed for application delivery, load balancing, GSLB, TLS
+offloading and post-quantum cryptography demonstrations.
 
-✅ Detects and shows X-Forwarded-For (incl. header value)
+## Application Preview
 
-✅ HTTPS (443) support with self-signed fallback
+### Blue Backend
 
-✅ Diagnostics show TLS protocol & cipher (when HTTPS terminates here or via proxy headers)
+![A10 Demo Container v1.0.6 Blue](images/A10-Demo-106-Blue.png)
 
-✅ Dynamic background color via env var
+### Pink Backend
 
-✅ Rotating slideshow with A10-themed images
+![A10 Demo Container v1.0.6 Pink](images/A10-Demo-106-Pink.png)
 
-✅ Ready for labs, demos, and cloud
+Different background colors make it easy to identify
+individual backend servers and data centers during
+load balancing and GSLB demonstrations.
 
-![screenshot](images/A10-Demo-Container-Web-App.png){width="60%" .center-image}
+## Key Features
 
------------------
-Where to Download?
------------------
-The A10 Demo Container Web App can be pulled from Docker Hub by following the link: <https://hub.docker.com/r/gwolfis/a10-aadc-demo>
+- HTTP and HTTPS support
+- Live client and server diagnostics
+- X-Forwarded-For detection
+- TLS 1.2 and TLS 1.3 diagnostics
+- Negotiated TLS key exchange group detection
+- Hybrid post-quantum cryptography (PQC)
+- Separate frontend and backend TLS diagnostics
+- Customizable background colors
+- Rotating A10 Networks product images
+- Hardened container runtime
 
------------
-Quick Start
------------
-Run it directly from Docker Hub:
+## Runtime Components
+
+| Component | Version |
+|---|---|
+| Demo application | 1.0.6 |
+| Debian | 13.8 (Trixie) |
+| Apache | 2.4.72 |
+| PHP | 8.5.14 |
+| OpenSSL | 3.5.10 |
+| Architecture | Linux AMD64 |
+
+## Quick Start
 
 ```bash
 docker run -d \
   --restart unless-stopped \
   -p 80:80 \
   -p 443:443 \
-  -e BG_COLOR="#004A9F" \
   --name a10-aadc-demo \
-  gwolfis/a10-aadc-demo:latest
+  gwolfis/a10-aadc-demo:1.0.6
 ```
 
-Open:
+## Post-Quantum Cryptography
 
-* HTTP: http://localhost
+Version 1.0.6 supports hybrid post-quantum TLS key exchange
+and displays the negotiated key exchange group directly
+on the diagnostics page.
 
-* HTTPS: https://localhost (self-signed → proceed in browser or use curl -k)
+This allows users to distinguish classical TLS key exchange
+from hybrid PQC key exchange.
 
---------------------
-HTTPS / Certificates
---------------------
+## Resources
 
-By default, the container generates a self-signed cert at startup.
-To use your own certs, mount them:
+- [Docker Hub](https://hub.docker.com/r/gwolfis/a10-aadc-demo)
+- [GitHub](https://github.com/gwolfis/A10-Demo-Container-Web-App)
 
-```bash
-docker run -d \
-  --restart unless-stopped \
-  -p 80:80 -p 443:443 \
-  -v $(pwd)/certs/server.crt:/etc/apache2/ssl/server.crt:ro \
-  -v $(pwd)/certs/server.key:/etc/apache2/ssl/server.key:ro \
-  gwolfis/a10-aadc-demo:latest
-```
-The diagnostics page will display TLS protocol and cipher.
-
-------------------------
-Color Options (BG_COLOR)
-------------------------
-
-Change the background color to match your environment or theme.
-
-| Theme         | Hex       |
-| ------------- | --------- |
-| A10 Dark Blue | `#004A9F` |
-| A10 Orange    | `#D93B0A` |
-| A10 Pink      | `#CA0A86` |
-| A10 Mid Blue  | `#0541A8` |
-| A10 Purple    | `#340087` |
-| A10 Green     | `#107746` |
-
-
-Example:
-BG_COLOR="#CA0A86" docker run -d -p 80:80 -p 443:443 gwolfis/a10-aadc-demo # (use sudo if needed)
-
-----------------------
-Docker Compose Example
-----------------------
-
-```yml
-services:
-  a10-aadc-demo:
-    image: gwolfis/a10-aadc-demo:latest
-    container_name: a10-aadc-demo
-    ports:
-      - "80:80"
-      - "443:443"
-    environment:
-      BG_COLOR: ${BG_COLOR:-#004A9F}
-    # Optional: mount your own TLS certs instead of self-signed
-    # volumes:
-    #   - ./certs/server.crt:/etc/apache2/ssl/server.crt:ro
-    #   - ./certs/server.key:/etc/apache2/ssl/server.key:ro
-    restart: unless-stopped
-```
-
-Run with a specific color:
-BG_COLOR="#340087" docker compose up -d
-
-Build Locally (Optional)
-------------------------
-
-git clone https://github.com/gwolfis/a10-aadc-demo.git
-cd a10-aadc-demo
-docker build -t gwolfis/a10-aadc-demo .
-
--------------------
-Directory Structure
--------------------
-```pgsql
-index.php            → A10 diagnostics page
-images/              → A10 logos and slideshow images
-Dockerfile           → Apache + PHP build definition
-docker-compose.yml   → Optional runtime configuration
-```
-
-----------
-DISCLAIMER
-----------
-
-This project is an educational and demonstration container for showcasing A10 Networks concepts (GSLB, WAF, XFF handling, VIP testing).
-It does not include official A10 software or support.
-
-
+!!! note "Disclaimer"
+    This is an unofficial educational and demonstration project.
+    It does not include official A10 Networks software or support
+    and is not intended for production use.
